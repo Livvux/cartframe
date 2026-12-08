@@ -1,0 +1,16 @@
+{
+  "name": "cartframe-free-registry",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://getcartframe.com",
+  "repository": "github:Livvux/cartframe",
+  "description": "Editable React storefront components, commerce blocks and themes.",
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "build": "shadcn build"
+  },
+  "devDependencies": {
+    "shadcn": "4.24.1"
+  }
+}

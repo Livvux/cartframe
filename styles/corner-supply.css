@@ -1,0 +1,48 @@
+/* Corner Supply look. Mirrored into registry.json `theme-corner-supply` cssVars; tests/registry.test.ts keeps them in sync. */
+[data-look="corner-supply"] {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.27 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0.01 260);
+  --muted: oklch(0.965 0.003 260);
+  --muted-foreground: oklch(0.47 0.01 260);
+  --primary: oklch(0.47 0.13 255);
+  --primary-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.005 260);
+  --ring: oklch(0.47 0.13 255);
+  --destructive: oklch(0.52 0.19 27);
+  --cf-highlight: oklch(0.47 0.13 255);
+  --cf-media-bg: oklch(0.97 0.003 260);
+  --cf-chrome: oklch(0.26 0.01 260);
+  --cf-chrome-foreground: oklch(0.97 0 0);
+  --radius: 0.25rem;
+  --cf-font-heading: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --cf-font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --cf-heading-weight: 650;
+  --cf-heading-tracking: -0.02em;
+  --cf-heading-case: none;
+  --cf-heading-leading: 1.15;
+  --cf-media-aspect: 1 / 1;
+  --cf-media-fit: cover;
+  --cf-media-pad: 0%;
+  --cf-gap: 1.5rem;
+  --cf-section-y: 2rem;
+  --cf-card-min: 12rem;
+}
+[data-look="corner-supply"]:is(.dark, .dark *) {
+  --background: oklch(0.19 0.008 260);
+  --foreground: oklch(0.95 0.003 260);
+  --card: oklch(0.23 0.01 260);
+  --card-foreground: oklch(0.95 0.003 260);
+  --muted: oklch(0.25 0.01 260);
+  --muted-foreground: oklch(0.74 0.01 260);
+  --primary: oklch(0.74 0.12 255);
+  --primary-foreground: oklch(0.18 0.03 255);
+  --border: oklch(0.33 0.01 260);
+  --ring: oklch(0.74 0.12 255);
+  --destructive: oklch(0.72 0.16 25);
+  --cf-highlight: oklch(0.74 0.12 255);
+  --cf-media-bg: oklch(0.24 0.01 260);
+  --cf-chrome: oklch(0.13 0.008 260);
+  --cf-chrome-foreground: oklch(0.97 0 0);
+}

@@ -1,0 +1,51 @@
+/* Northfold look (Free). Mirrored into registry.json `theme-northfold` cssVars; tests/registry.test.ts keeps them in sync. */
+:root,
+[data-look="northfold"] {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0 0);
+  --ring: oklch(0.2 0 0);
+  --destructive: oklch(0.5 0.17 27);
+  --cf-highlight: oklch(0.45 0 0);
+  --cf-media-bg: oklch(0.955 0 0);
+  --cf-chrome: oklch(1 0 0);
+  --cf-chrome-foreground: oklch(0.2 0 0);
+  --radius: 0.25rem;
+  --cf-font-heading: "Instrument Serif", Georgia, serif;
+  --cf-font-body: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --cf-heading-weight: 400;
+  --cf-heading-tracking: -0.01em;
+  --cf-heading-case: none;
+  --cf-heading-leading: 1.1;
+  --cf-media-aspect: 4 / 5;
+  --cf-media-fit: cover;
+  --cf-media-pad: 0%;
+  --cf-gap: 1rem;
+  --cf-section-y: 4rem;
+  --cf-card-min: 14rem;
+}
+
+.dark,
+[data-look="northfold"]:is(.dark, .dark *) {
+  --background: oklch(0.17 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.74 0 0);
+  --primary: oklch(0.96 0 0);
+  --primary-foreground: oklch(0.17 0 0);
+  --border: oklch(0.32 0 0);
+  --ring: oklch(0.96 0 0);
+  --destructive: oklch(0.72 0.16 25);
+  --cf-highlight: oklch(0.74 0 0);
+  --cf-media-bg: oklch(0.22 0 0);
+  --cf-chrome: oklch(0.17 0 0);
+  --cf-chrome-foreground: oklch(0.96 0 0);
+}

@@ -1,0 +1,48 @@
+/* Emberfall look. Mirrored into registry.json `theme-emberfall` cssVars; tests/registry.test.ts keeps them in sync. */
+[data-look="emberfall"] {
+  --background: oklch(0.97 0.004 250);
+  --foreground: oklch(0.2 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 250);
+  --muted: oklch(0.93 0.006 250);
+  --muted-foreground: oklch(0.46 0.02 250);
+  --primary: oklch(0.53 0.16 45);
+  --primary-foreground: oklch(0.99 0 0);
+  --border: oklch(0.86 0.01 250);
+  --ring: oklch(0.53 0.16 45);
+  --destructive: oklch(0.52 0.19 27);
+  --cf-highlight: oklch(0.45 0.09 200);
+  --cf-media-bg: oklch(0.22 0.02 250);
+  --cf-chrome: oklch(0.2 0.02 250);
+  --cf-chrome-foreground: oklch(0.97 0 0);
+  --radius: 0.5rem;
+  --cf-font-heading: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --cf-font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --cf-heading-weight: 700;
+  --cf-heading-tracking: -0.01em;
+  --cf-heading-case: none;
+  --cf-heading-leading: 1.1;
+  --cf-media-aspect: 1 / 1;
+  --cf-media-fit: cover;
+  --cf-media-pad: 0%;
+  --cf-gap: 1rem;
+  --cf-section-y: 2.5rem;
+  --cf-card-min: 13rem;
+}
+[data-look="emberfall"]:is(.dark, .dark *) {
+  --background: oklch(0.16 0.012 250);
+  --foreground: oklch(0.95 0.005 250);
+  --card: oklch(0.21 0.015 250);
+  --card-foreground: oklch(0.95 0.005 250);
+  --muted: oklch(0.25 0.015 250);
+  --muted-foreground: oklch(0.75 0.015 250);
+  --primary: oklch(0.74 0.16 55);
+  --primary-foreground: oklch(0.18 0.03 55);
+  --border: oklch(0.31 0.018 250);
+  --ring: oklch(0.74 0.16 55);
+  --destructive: oklch(0.72 0.16 25);
+  --cf-highlight: oklch(0.8 0.1 190);
+  --cf-media-bg: oklch(0.2 0.02 250);
+  --cf-chrome: oklch(0.12 0.01 250);
+  --cf-chrome-foreground: oklch(0.97 0 0);
+}
