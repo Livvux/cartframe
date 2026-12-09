@@ -3,6 +3,7 @@
 Editable React storefront components, commerce blocks and themes, distributed as source through the shadcn registry. Build the interface around your own backend, without taking on a new storefront framework.
 
 - [Try the Northfold demo](https://getcartframe.com/demo/northfold)
+- [Compare five demo stores](https://getcartframe.com/demo)
 - [Browse blocks](https://getcartframe.com/blocks)
 - [Read the Next.js and Vite quickstart](https://getcartframe.com/docs)
 
