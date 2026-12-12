@@ -14,11 +14,14 @@ import { VariantPicker } from "@/registry/cartframe/ui/variant-picker"
 export function ProductBuyBox({
   product,
   onVariantChange,
+  embedded = false,
   addLabel = "Add to cart",
   children,
   className,
 }: {
   product: Product
+  /** Inline examples and quick views use a secondary heading without a viewport-wide buy bar. */
+  embedded?: boolean
   onVariantChange?(variant: ProductVariant | undefined): void
   addLabel?: string
   /** Extra sections under the specs, e.g. <ProductFacts> or <ProductAccordions>. */
@@ -32,14 +35,15 @@ export function ProductBuyBox({
   const purchasable = isPurchasable(variant)
   const max = variant?.quantityAvailable || 99
   const mainButton = useRef<HTMLButtonElement>(null)
-  const scrolledPast = useScrolledPast(mainButton)
+  const Title = embedded ? "h2" : "h1"
+  const scrolledPast = useScrolledPast(mainButton, embedded)
   const label = !variant ? "Unavailable" : !purchasable ? "Sold out" : pending ? "Adding…" : addLabel
   const add = () => variant && addItem(variant.id, quantity)
 
   return (
     <div className={cn("flex flex-col gap-6", className)}>
       <div className="flex flex-col gap-3">
-        <h1 className="cf-heading text-3xl sm:text-4xl">{product.title}</h1>
+        <Title className="cf-heading text-3xl sm:text-4xl">{product.title}</Title>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {variant && <Price money={variant.price} className="text-xl" />}
           {variant && (
@@ -109,21 +113,21 @@ export function ProductBuyBox({
 }
 
 /** True once `target` has scrolled above the viewport, so the sticky bar never duplicates a visible button. */
-function useScrolledPast(target: RefObject<HTMLElement | null>) {
+function useScrolledPast(target: RefObject<HTMLElement | null>, disabled: boolean) {
   const [past, setPast] = useState(false)
   useEffect(() => {
     const el = target.current
-    if (!el || typeof IntersectionObserver === "undefined") return
+    if (disabled || !el || typeof IntersectionObserver === "undefined") return
     // The root extends far below the viewport, so the only edge that counts is the top one: jumping straight
     // from below the button to the page end (End key, anchors) still registers as scrolling past it.
     const observer = new IntersectionObserver(([entry]) => setPast(!entry.isIntersecting), { rootMargin: "0px 0px 100000px 0px" })
     observer.observe(el)
     return () => observer.disconnect()
-  }, [target])
+  }, [target, disabled])
   useEffect(() => {
     // Keep the end of the page and keyboard-focused fields clear of the fixed bar on small screens.
     // shortcut: checked once per toggle, not on resize; fine while the bar only shows below lg.
-    if (!past || !window.matchMedia("(max-width: 1023px)").matches) return
+    if (disabled || !past || !window.matchMedia("(max-width: 1023px)").matches) return
     const root = document.documentElement
     root.style.scrollPaddingBottom = "6rem"
     document.body.style.paddingBottom = "6rem"
@@ -131,6 +135,6 @@ function useScrolledPast(target: RefObject<HTMLElement | null>) {
       root.style.scrollPaddingBottom = ""
       document.body.style.paddingBottom = ""
     }
-  }, [past])
-  return past
+  }, [past, disabled])
+  return !disabled && past
 }

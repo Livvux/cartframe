@@ -2,10 +2,22 @@
 
 Editable React storefront components, commerce blocks and themes, distributed as source through the shadcn registry. Build the interface around your own backend, without taking on a new storefront framework.
 
+- [Try 25 components and copy the React examples](https://getcartframe.com/components)
 - [Try the Northfold demo](https://getcartframe.com/demo/northfold)
 - [Compare five demo stores](https://getcartframe.com/demo)
 - [Browse blocks](https://getcartframe.com/blocks)
 - [Read the Next.js and Vite quickstart](https://getcartframe.com/docs)
+
+## Shop sections
+
+The storefront install includes six sections. Each works with Northfold, Corner Supply and Emberfall.
+
+- [Compare products](https://getcartframe.com/components#product-comparison) by specification and hide identical rows.
+- [Show related products](https://getcartframe.com/components#related-products) with keyboard controls and touch scrolling.
+- [Switch campaigns](https://getcartframe.com/components#campaign-slider) without autoplay.
+- [Group shop links](https://getcartframe.com/components#mega-menu) with a featured product.
+- [Build footer columns](https://getcartframe.com/components#footer-columns) from the same link groups.
+- [Answer shop questions](https://getcartframe.com/components#shop-faq) with native disclosures.
 
 ## Install
 

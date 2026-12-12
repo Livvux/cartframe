@@ -10,11 +10,13 @@ import { ProductBuyBox } from "@/registry/cartframe/ui/product-buy-box"
 export function ProductDetail({
   product,
   addLabel,
+  embedded,
   children,
   className,
 }: {
   product: Product
   addLabel?: string
+  embedded?: boolean
   /** Rendered inside the buy box, below the specs. */
   children?: ReactNode
   className?: string
@@ -23,7 +25,7 @@ export function ProductDetail({
   return (
     <div className={cn("grid items-start gap-(--cf-gap) lg:grid-cols-[1.15fr_1fr]", className)}>
       <MediaCarousel images={product.images} label={`${product.title} images`} activeUrl={activeUrl} />
-      <ProductBuyBox product={product} addLabel={addLabel} onVariantChange={(v) => v?.image && setActiveUrl(v.image.url)}>
+      <ProductBuyBox product={product} addLabel={addLabel} embedded={embedded} onVariantChange={(v) => v?.image && setActiveUrl(v.image.url)}>
         {children}
       </ProductBuyBox>
     </div>

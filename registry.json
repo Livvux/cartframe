@@ -51,12 +51,16 @@
       "name": "storefront",
       "type": "registry:component",
       "title": "Cartframe storefront components",
-      "description": "Price, stock badge, product card/grid, quick add, catalog filters, pagination, variant pills, quantity, media carousel, buy box with mobile sticky bar, product facts and accordions, cart drawer, order summary, campaign and split heroes, link provider.",
+      "description": "Price, stock badge, product card/grid, quick add, catalog filters, pagination, variant pills, quantity, media carousel, buy box with mobile sticky bar, product facts and accordions, cart drawer, order summary, campaign and split heroes, link provider, related products, campaign slider, product comparison, shop FAQ, mega menu and footer columns.",
       "registryDependencies": [
         "utils",
         "@cartframe/core"
       ],
       "files": [
+        {
+          "path": "registry/cartframe/ui/campaign-slider.tsx",
+          "type": "registry:component"
+        },
         {
           "path": "registry/cartframe/ui/cart-alert.tsx",
           "type": "registry:component"
@@ -67,6 +71,10 @@
         },
         {
           "path": "registry/cartframe/ui/catalog-filters.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/footer-columns.tsx",
           "type": "registry:component"
         },
         {
@@ -83,6 +91,10 @@
         },
         {
           "path": "registry/cartframe/ui/media-carousel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/mega-menu.tsx",
           "type": "registry:component"
         },
         {
@@ -110,6 +122,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/cartframe/ui/product-comparison.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/cartframe/ui/product-detail.tsx",
           "type": "registry:component"
         },
@@ -123,6 +139,14 @@
         },
         {
           "path": "registry/cartframe/ui/quick-add.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/related-products.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/shop-faq.tsx",
           "type": "registry:component"
         },
         {

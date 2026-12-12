@@ -5,9 +5,9 @@ import { storeLinks, type StoreConfig } from "@/registry/cartframe/lib/store"
 import { container, focusRing } from "@/registry/cartframe/lib/styles"
 import { RouterLink } from "@/registry/cartframe/ui/link-provider"
 import { ProductAccordions } from "@/registry/cartframe/ui/product-accordions"
-import { ProductCard, ProductGrid } from "@/registry/cartframe/ui/product-card"
 import { ProductDetail } from "@/registry/cartframe/ui/product-detail"
 import { ProductFacts } from "@/registry/cartframe/ui/product-facts"
+import { RelatedProducts } from "@/registry/cartframe/ui/related-products"
 
 /** Product page block: breadcrumb, gallery and buy box (with mobile sticky bar), facts, details and related items. */
 export function ProductSection({ store, base = "", handle }: { store: StoreConfig; base?: string; handle: string }) {
@@ -25,7 +25,7 @@ export function ProductSection({ store, base = "", handle }: { store: StoreConfi
     )
   }
   const category = store.categories.find((c) => c.handle === product.category)
-  const related = store.products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4)
+  const related = product.category ? store.products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 8) : []
   const crumb = cn("underline-offset-4 hover:underline", focusRing)
 
   return (
@@ -49,20 +49,13 @@ export function ProductSection({ store, base = "", handle }: { store: StoreConfi
         <ProductFacts product={product} />
         {product.details && <ProductAccordions details={product.details} />}
       </ProductDetail>
-      {related.length > 0 && (
-        <section aria-labelledby="related-title" className="flex flex-col gap-6 pt-(--cf-section-y)">
-          <h2 id="related-title" className="cf-heading text-2xl sm:text-3xl">
-            {product.kind === "digital" ? "More in this category" : "You may also like"}
-          </h2>
-          <ProductGrid label="Related products">
-            {related.map((p) => (
-              <li key={p.id}>
-                <ProductCard product={p} href={links.product(p.handle)} linkAs={RouterLink} showStock={p.kind === "physical"} />
-              </li>
-            ))}
-          </ProductGrid>
-        </section>
-      )}
+      <RelatedProducts
+        products={related}
+        productHref={links.product}
+        linkAs={RouterLink}
+        title={product.kind === "digital" ? "More in this category" : "You may also like"}
+        className="pt-(--cf-section-y)"
+      />
     </div>
   )
 }
